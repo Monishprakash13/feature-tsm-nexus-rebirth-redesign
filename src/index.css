@@ -2394,12 +2394,12 @@ html.no-js [data-reveal] {
         padding-top: 16px;
     }
 
-    .rb-hero-act p {
-        font-size: 0.9375rem;
+    .rb-hero-act > p {
+        display: none;
     }
 }
 
-/* ---------- DIAGNOSTIC CONSOLE BAND (BELOW HERO, ABOVE LOGOS) ---------- */
+/* ---------- DIAGNOSTIC CONSOLE BAND (BELOW HERO) ---------- */
 .rb-console-band {
     position: relative;
     background: var(--rb-bg);
@@ -2413,7 +2413,7 @@ html.no-js [data-reveal] {
     }
 }
 
-/* ---------- PHASE 3: DUAL-ROW HORIZONTAL LOGO SHOWCASE ---------- */
+/* ---------- LEAK DIAGNOSIS SECTION STRUCTURE ---------- */
 .rb-section {
     position: relative;
     background: var(--rb-bg);
@@ -2442,158 +2442,6 @@ html.no-js [data-reveal] {
     line-height: 1.62;
 }
 
-.rb-logo-showcase {
-    overflow-x: clip;
-}
-
-.rb-marquee-stage {
-    --rb-logo-gap: 20px;
-    --rb-logo-w: 330px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    overflow: hidden;
-    padding-block: 6px;
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0,
-        #000 84px,
-        #000 calc(100% - 84px),
-        transparent 100%
-    );
-    mask-image: linear-gradient(
-        to right,
-        transparent 0,
-        #000 84px,
-        #000 calc(100% - 84px),
-        transparent 100%
-    );
-}
-
-.rb-marquee-row {
-    width: 100%;
-    overflow: hidden;
-}
-
-.rb-marquee-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-    animation: rb-marquee-left 42s linear infinite;
-}
-
-.rb-marquee-track-reverse {
-    animation-name: rb-marquee-right;
-    animation-duration: 46s;
-}
-
-.rb-marquee-row:hover .rb-marquee-track,
-.rb-marquee-row:focus-within .rb-marquee-track {
-    animation-play-state: paused;
-}
-
-.rb-marquee-group {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: var(--rb-logo-gap);
-    padding-right: var(--rb-logo-gap);
-}
-
-@keyframes rb-marquee-left {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-    to {
-        transform: translate3d(-50%, 0, 0);
-    }
-}
-
-@keyframes rb-marquee-right {
-    from {
-        transform: translate3d(-50%, 0, 0);
-    }
-    to {
-        transform: translate3d(0, 0, 0);
-    }
-}
-
-.rb-logo-tile {
-    position: relative;
-    flex: none;
-    width: var(--rb-logo-w);
-    aspect-ratio: 3 / 1;
-    overflow: hidden;
-    border: 1px solid var(--rb-line);
-    background: var(--rb-bg-2);
-    transition:
-        border-color 0.35s var(--rb-ease),
-        transform 0.35s var(--rb-ease),
-        box-shadow 0.35s var(--rb-ease);
-}
-
-.rb-logo-tile img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition:
-        filter 0.4s var(--rb-ease),
-        opacity 0.4s var(--rb-ease),
-        transform 0.45s var(--rb-ease);
-}
-
-.rb-logo-tile-dark img,
-.rb-logo-tile-light img {
-    filter: none;
-    opacity: 1;
-}
-
-.rb-logo-tile:hover,
-.rb-logo-tile:focus-visible {
-    border-color: var(--rb-line-2);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px -18px rgba(18, 210, 255, 0.28);
-    outline: none;
-}
-
-.rb-logo-tile:focus-visible {
-    outline: 1px solid var(--rb-cyan);
-    outline-offset: 3px;
-}
-
-.rb-logo-tile-dark:hover img,
-.rb-logo-tile-dark:focus-visible img,
-.rb-logo-tile-light:hover img,
-.rb-logo-tile-light:focus-visible img {
-    filter: none;
-    opacity: 1;
-    transform: scale(1.02);
-}
-
-@media (max-width: 1024px) {
-    .rb-marquee-stage {
-        --rb-logo-w: 282px;
-        --rb-logo-gap: 16px;
-        gap: 14px;
-        -webkit-mask-image: linear-gradient(
-            to right,
-            transparent 0,
-            #000 52px,
-            #000 calc(100% - 52px),
-            transparent 100%
-        );
-        mask-image: linear-gradient(
-            to right,
-            transparent 0,
-            #000 52px,
-            #000 calc(100% - 52px),
-            transparent 100%
-        );
-    }
-}
-
 @media (max-width: 860px) {
     .rb-section {
         padding-block: 76px;
@@ -2602,28 +2450,6 @@ html.no-js [data-reveal] {
     .rb-s-head {
         grid-template-columns: 1fr;
         margin-bottom: 38px;
-    }
-}
-
-@media (max-width: 639px) {
-    .rb-marquee-stage {
-        --rb-logo-w: 228px;
-        --rb-logo-gap: 12px;
-        gap: 12px;
-        -webkit-mask-image: linear-gradient(
-            to right,
-            transparent 0,
-            #000 28px,
-            #000 calc(100% - 28px),
-            transparent 100%
-        );
-        mask-image: linear-gradient(
-            to right,
-            transparent 0,
-            #000 28px,
-            #000 calc(100% - 28px),
-            transparent 100%
-        );
     }
 }
 
@@ -2914,46 +2740,15 @@ html.no-js .rb-hl > span {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rb-scrollhint i::after,
-    .rb-marquee-track {
+    .rb-scrollhint i::after {
         animation: none !important;
-    }
-
-    .rb-marquee-stage {
-        -webkit-mask-image: none;
-        mask-image: none;
-        padding-inline: max(20px, env(safe-area-inset-left, 0px));
-    }
-
-    .rb-marquee-row-secondary,
-    .rb-marquee-group-clone {
-        display: none;
-    }
-
-    .rb-marquee-track {
-        width: 100%;
-        max-width: 1320px;
-        margin: 0 auto;
-    }
-
-    .rb-marquee-group {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding-right: 0;
-    }
-
-    .rb-marquee-group > .rb-logo-tile:nth-child(n + 6) {
-        display: none;
     }
 
     .rb-hl > span,
     .rb-btn::before,
     .rb-btn .rb-ar,
     .rb-leak-choice,
-    .rb-leak-desc,
-    .rb-logo-tile,
-    .rb-logo-tile img {
+    .rb-leak-desc {
         transition: none !important;
     }
 

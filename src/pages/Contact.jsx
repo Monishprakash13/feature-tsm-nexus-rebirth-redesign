@@ -10,6 +10,7 @@ import "./Contact.css";
 const FIELDS = [
   { name: "name", label: "Your name", req: true, ph: "Aarav Mehta" },
   { name: "email", label: "Work email", req: true, type: "email", ph: "you@company.com" },
+  { name: "phone", label: "Phone", req: false, type: "tel", ph: "+1 555 0100" },
   { name: "company", label: "Company", req: false, ph: "Northwind" },
   { name: "website", label: "Website", req: false, ph: "yourcompany.com" },
   { name: "subject", label: "Subject", req: true, ph: "Question about the audit", full: true },
@@ -18,6 +19,7 @@ const FIELDS = [
 const EMPTY = {
   name: "",
   email: "",
+  phone: "",
   company: "",
   website: "",
   subject: "",

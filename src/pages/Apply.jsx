@@ -17,6 +17,7 @@ const SECTIONS = [
     fields: [
       { name: "name", label: "Name", type: "text", required: true, ph: "Aarav Mehta" },
       { name: "email", label: "Email", type: "email", required: true, ph: "you@company.com" },
+      { name: "phone", label: "Phone", type: "tel", required: false, ph: "+1 555 0100" },
       { name: "company", label: "Company", type: "text", required: true, ph: "Northwind" },
       { name: "website", label: "Website", type: "text", required: true, ph: "yourcompany.com" },
       { name: "role", label: "Role", type: "text", required: true, ph: "Founder & CEO" },

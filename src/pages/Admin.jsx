@@ -47,6 +47,7 @@ const GROUPS = [
       ["company", "Company"],
       ["role", "Role"],
       ["email", "Email"],
+      ["phone", "Phone"],
       ["linkedin", "LinkedIn"],
       ["website", "Website"],
     ],
@@ -378,6 +379,7 @@ function EnquiryDetail({ msg, onClose, onToggleHandled }) {
     ["Received", fmtDate(msg.created_at)],
     ["Name", msg.name],
     ["Email", msg.email],
+    ["Phone", msg.phone || "—"],
     ["Company", msg.company || "—"],
     ["Website", msg.website || "—"],
   ];
@@ -1009,7 +1011,7 @@ export default function Admin() {
             Notify: {meta?.notify_email}
             <br />
             <span className={meta?.email_configured ? "text-growth" : "text-leak"}>
-              Email {meta?.email_configured ? "live" : "not configured"}
+              Email {meta?.email_configured ? "configured" : "not configured"}
             </span>
           </div>
         </div>

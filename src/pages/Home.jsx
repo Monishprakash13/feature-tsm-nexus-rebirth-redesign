@@ -8,7 +8,6 @@ import {
 import ChooseNextStep from "@/components/brand/ChooseNextStep";
 import RebirthHero from "@/components/home/RebirthHero";
 import DiagnosticConsoleSection from "@/components/home/DiagnosticConsoleSection";
-import CaseStudiesShowcase from "@/components/home/CaseStudiesShowcase";
 import LeakDiagnosisSection from "@/components/home/LeakDiagnosisSection";
 import { LAYERS, VALUE_CHAIN, PROCESS } from "@/data/guide";
 
@@ -173,9 +172,6 @@ export default function Home() {
 
       {/* ============================================== DIAGNOSTIC CONSOLE */}
       <DiagnosticConsoleSection />
-
-      {/* ==================================================== CASE STUDIES */}
-      <CaseStudiesShowcase />
 
       {/* ==================================================== VALUE CHAIN */}
       <section className="relative border-t border-white/[0.07] py-20 md:py-28" data-testid="home-belief-section">
