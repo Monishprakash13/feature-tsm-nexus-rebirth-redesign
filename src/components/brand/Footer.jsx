@@ -54,6 +54,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/portal"
+                  className="font-mono text-[11px] tracking-[0.12em] uppercase text-[rgb(var(--brand-sky))] hover:text-white transition-colors"
+                >
+                  Client Portal
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -71,12 +79,20 @@ export default function Footer() {
             <p className="mt-3 font-mono text-[10px] tracking-[0.14em] uppercase leading-relaxed text-white/35">
               Every application is routed here
             </p>
-            <Link
-              to="/apply"
-              className="brand-btn mt-6 inline-flex items-center gap-2 rounded-[6px] px-4 py-2.5 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase"
-            >
-              Apply for the audit &#8594;
-            </Link>
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/apply"
+                className="brand-btn inline-flex items-center gap-2 rounded-[6px] px-4 py-2.5 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase"
+              >
+                Apply for the audit &#8594;
+              </Link>
+              <Link
+                to="/book"
+                className="inline-flex items-center gap-2 rounded-[6px] border border-white/15 px-3.5 py-2.5 font-mono text-[10px] font-medium tracking-[0.16em] uppercase text-white/75 hover:border-white/35 hover:text-white transition-colors"
+              >
+                Schedule call
+              </Link>
+            </div>
           </div>
         </div>
 

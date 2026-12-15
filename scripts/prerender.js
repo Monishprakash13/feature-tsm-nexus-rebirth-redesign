@@ -144,7 +144,7 @@ if (!fs.existsSync(templatePath)) {
 }
 
 const template = fs.readFileSync(templatePath, "utf8");
-const renderedRoutes = [...PUBLIC_ROUTES, "/admin", "/404"];
+const renderedRoutes = [...PUBLIC_ROUTES, "/portal", "/dashboard", "/admin", "/404"];
 
 for (const route of renderedRoutes) {
   writeRoute(template, route);

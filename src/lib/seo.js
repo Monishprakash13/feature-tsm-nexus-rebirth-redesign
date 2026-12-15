@@ -9,6 +9,7 @@ export const PUBLIC_ROUTES = [
   "/guide",
   "/apply",
   "/case-studies",
+  "/book",
 ];
 
 const pageMetadata = {
@@ -47,6 +48,18 @@ const pageMetadata = {
     description:
       "Explore fictional examples showing how a structured website diagnostic can identify customer friction and focus improvement efforts.",
   },
+  "/book": {
+    title: "Book a Diagnostic Call | TSM Nexus",
+    description:
+      "Schedule a Website Revenue Diagnostic Discovery, Full Audit Review, or Founding Cohort strategy session with TSM Nexus.",
+  },
+};
+
+const portalMetadata = {
+  title: "Client Performance Portal | TSM Nexus",
+  description:
+    "Sign in to your TSM Nexus client workspace to track website performance telemetry, scope of work deliverables, and 13-layer audit progress.",
+  robots: "noindex, nofollow",
 };
 
 const adminMetadata = {
@@ -66,6 +79,10 @@ export function getPageMetadata(pathname) {
 
   if (normalizedPath === "/admin") {
     return { ...adminMetadata, canonical: null, image: null, url: null };
+  }
+
+  if (normalizedPath === "/portal" || normalizedPath === "/dashboard") {
+    return { ...portalMetadata, canonical: null, image: null, url: null };
   }
 
   const page = pageMetadata[normalizedPath];

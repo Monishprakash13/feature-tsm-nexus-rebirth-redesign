@@ -13,6 +13,8 @@ import Apply from "@/pages/Apply";
 import Admin from "@/pages/Admin";
 import NotFound from "@/pages/NotFound";
 import CaseStudies from "@/pages/CaseStudies";
+import BookCall from "@/pages/BookCall";
+import ClientPortal from "@/pages/ClientPortal";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -75,6 +77,9 @@ export function AppRoutes() {
           <Route path="/guide" element={<FieldGuide />} />
           <Route path="/apply" element={<Apply />} />
           <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/book" element={<BookCall />} />
+          <Route path="/portal" element={<ClientPortal />} />
+          <Route path="/dashboard" element={<ClientPortal />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />

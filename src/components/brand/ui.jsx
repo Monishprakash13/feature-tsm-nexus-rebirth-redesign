@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { LOGO_MARK, CALENDLY_URL } from "@/data/brand";
-import { openCalendly } from "@/lib/calendly";
+import { LOGO_MARK } from "@/data/brand";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------- reveal */
@@ -107,24 +106,16 @@ export function CTA({ to, href, calendly, children, testid, variant = "primary",
     </>
   );
 
-  /* Calendly booking — popup scheduler, falls back to a new tab */
+  /* Built-in booking studio route */
   if (calendly) {
-    const url = typeof calendly === "string" ? calendly : CALENDLY_URL;
+    const target =
+      typeof calendly === "string" && calendly.startsWith("/")
+        ? calendly
+        : "/book?type=cohort-strategy";
     return (
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-testid={testid}
-        data-calendly="true"
-        className={classes}
-        onClick={(e) => {
-          e.preventDefault();
-          openCalendly(url);
-        }}
-      >
+      <Link to={target} data-testid={testid} data-booking="true" className={classes}>
         {inner}
-      </a>
+      </Link>
     );
   }
 

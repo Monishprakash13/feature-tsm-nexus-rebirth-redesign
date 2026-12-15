@@ -16,7 +16,7 @@ const CHOICES = [
     title: "Book a Fit Call",
     description: "If you want to talk through your current bottleneck first.",
     buttonLabel: "Book a Fit Call",
-    calendly: true,
+    to: "/book?type=diagnostic-discovery",
     variant: "ghost",
     testid: "next-step-fit-call",
   },

@@ -83,12 +83,12 @@ export default function NavBar() {
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/16 to-transparent"
           />
 
-          <div className="relative flex h-[var(--nav-h)] items-center justify-between gap-6">
-            <Link to="/" data-testid="nav-logo" aria-label="TSM Nexus home">
+          <div className="relative flex h-[var(--nav-h)] items-center justify-between gap-3 xl:gap-5">
+            <Link to="/" data-testid="nav-logo" aria-label="TSM Nexus home" className="shrink-0">
               <LogoLockup />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main">
               {NAV.map((item) => (
                 <NavLink
                   key={item.to}
@@ -97,7 +97,7 @@ export default function NavBar() {
                   data-testid={`nav-link-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                   className={({ isActive }) =>
                     cn(
-                      "relative px-3.5 py-2 rounded-[6px] font-mono text-[10.5px] font-medium tracking-[0.16em] uppercase transition-colors",
+                      "relative whitespace-nowrap shrink-0 px-2 xl:px-3 py-2 rounded-[6px] font-mono text-[9.5px] xl:text-[10.5px] font-medium tracking-[0.1em] xl:tracking-[0.15em] uppercase transition-colors",
                       isActive
                         ? "text-white"
                         : "text-white/55 hover:text-white hover:bg-white/[0.06]"
@@ -108,7 +108,7 @@ export default function NavBar() {
                     <>
                       {item.label}
                       {isActive && (
-                        <span className="brand-rule absolute left-3 right-3 -bottom-[1px]" />
+                        <span className="brand-rule absolute left-2 right-2 xl:left-3 xl:right-3 -bottom-[1px]" />
                       )}
                     </>
                   )}
@@ -116,11 +116,25 @@ export default function NavBar() {
               ))}
             </nav>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 shrink-0">
+              <NavLink
+                to="/portal"
+                data-testid="nav-portal-cta"
+                className={({ isActive }) =>
+                  cn(
+                    "hidden sm:inline-flex items-center whitespace-nowrap shrink-0 rounded-[6px] border px-3 py-2.5 font-mono text-[9.5px] xl:text-[10px] font-medium tracking-[0.14em] uppercase transition-colors",
+                    isActive
+                      ? "border-[rgb(var(--brand-sky))] bg-[rgba(18,210,255,0.12)] text-white"
+                      : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/35 hover:text-white"
+                  )
+                }
+              >
+                Client Portal
+              </NavLink>
               <Link
                 to="/apply"
                 data-testid="nav-apply-cta"
-                className="brand-btn hidden sm:inline-flex items-center gap-2 rounded-[6px] px-4 py-2.5 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase"
+                className="brand-btn hidden sm:inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-[6px] px-3.5 xl:px-4 py-2.5 font-mono text-[9.5px] xl:text-[10px] font-semibold tracking-[0.16em] uppercase"
               >
                 Apply for audit
                 <span aria-hidden="true">&#8594;</span>
@@ -159,6 +173,17 @@ export default function NavBar() {
                     {item.label}
                   </NavLink>
                 ))}
+                <NavLink
+                  to="/portal"
+                  className={({ isActive }) =>
+                    cn(
+                      "block py-3 border-b border-white/[0.07] font-mono text-[11px] tracking-[0.18em] uppercase transition-colors",
+                      isActive ? "text-white" : "text-[rgb(var(--brand-sky))]"
+                    )
+                  }
+                >
+                  Client Portal
+                </NavLink>
                 <Link
                   to="/apply"
                   className="brand-btn mt-4 flex items-center justify-center gap-2 rounded-[6px] px-4 py-3 font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase"
