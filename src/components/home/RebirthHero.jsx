@@ -430,6 +430,10 @@ export default function RebirthHero() {
             })}
           </div>
 
+          <p className="mb-6 max-w-[48ch] font-display text-base leading-relaxed text-white/70 sm:text-lg">
+            TSM Nexus finds where your website loses leads and revenue — and what to fix first.
+          </p>
+
           <div className="rb-hero-foot">
             <div className="rb-hero-foot-left">
               <div className="rb-scrollhint rb-mono">
