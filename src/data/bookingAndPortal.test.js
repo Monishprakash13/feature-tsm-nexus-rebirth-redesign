@@ -73,7 +73,7 @@ describe("Client Performance Portal authentication & data", () => {
 
   it("configures SEO metadata properly for /book, /portal, and /dashboard", () => {
     const bookMeta = getPageMetadata("/book");
-    expect(bookMeta.canonical).toBe("https://tsmnexus.in/book");
+    expect(bookMeta.canonical).toBe("https://www.tsmnexus.com/book");
     expect(bookMeta.robots).toBeUndefined();
 
     const portalMeta = getPageMetadata("/portal");

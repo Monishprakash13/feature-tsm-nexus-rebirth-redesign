@@ -2233,9 +2233,9 @@ html.no-js [data-reveal] {
 
 .rb-hls {
     position: relative;
-    width: min(56%, 720px);
-    height: calc(2 * 0.94 * clamp(2rem, 4.4vw, 4.65rem) + 12px);
-    margin-bottom: 32px;
+    width: min(62%, 820px);
+    min-height: calc(2.1 * 0.96 * clamp(1.95rem, 3.65vw, 3.9rem) + 12px);
+    margin-bottom: 18px;
 }
 
 .rb-hl {
@@ -2273,6 +2273,22 @@ html.no-js [data-reveal] {
 
 .rb-hl > span:nth-child(2) {
     transition-delay: 0.06s;
+}
+
+.rb-hl-primary {
+    font-size: clamp(1.65rem, 3.1vw, 3.25rem);
+    line-height: 1.02;
+    white-space: normal;
+    max-width: 100%;
+}
+
+.rb-hero-brand-line {
+    margin: 0 0 24px;
+    max-width: 60ch;
+    color: #c9ccda;
+    font-family: var(--font-body);
+    font-size: 0.975rem;
+    line-height: 1.6;
 }
 
 .rb-hero-foot {
@@ -2379,13 +2395,23 @@ html.no-js [data-reveal] {
     }
 
     .rb-hls {
-        height: calc(2 * 0.96 * clamp(1.75rem, 7.6vw, 2.85rem) + 10px);
-        margin-bottom: 22px;
+        min-height: calc(3.2 * 1.02 * clamp(1.5rem, 6.2vw, 2.3rem) + 12px);
+        margin-bottom: 14px;
     }
 
     .rb-hl {
         font-size: clamp(1.75rem, 7.6vw, 2.85rem);
         line-height: 0.96;
+    }
+
+    .rb-hl-primary {
+        font-size: clamp(1.45rem, 5.9vw, 2.25rem);
+        line-height: 1.04;
+    }
+
+    .rb-hero-brand-line {
+        font-size: 0.9375rem;
+        margin-bottom: 16px;
     }
 
     .rb-hero-foot {

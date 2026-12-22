@@ -34,6 +34,11 @@ export default function RouteMetadata() {
     updateMeta("property", "og:url", metadata.url);
     updateMeta("property", "og:image", metadata.image);
     updateMeta("property", "og:type", metadata.type);
+    updateMeta("property", "og:site_name", metadata.type ? metadata.siteName : null);
+    updateMeta("name", "twitter:card", metadata.twitterCard);
+    updateMeta("name", "twitter:title", metadata.twitterCard ? metadata.title : null);
+    updateMeta("name", "twitter:description", metadata.twitterCard ? metadata.description : null);
+    updateMeta("name", "twitter:image", metadata.twitterCard ? metadata.image : null);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (metadata.canonical) {

@@ -72,6 +72,9 @@ function createHeadMetadata(metadata) {
   if (metadata.type) {
     tags.push(`<meta property="og:type" content="${escapeAttribute(metadata.type)}" />`);
   }
+  if (metadata.type && metadata.siteName) {
+    tags.push(`<meta property="og:site_name" content="${escapeAttribute(metadata.siteName)}" />`);
+  }
   if (metadata.title) {
     tags.push(`<meta property="og:title" content="${escapeAttribute(metadata.title)}" />`);
   }
@@ -85,6 +88,16 @@ function createHeadMetadata(metadata) {
   }
   if (metadata.image) {
     tags.push(`<meta property="og:image" content="${escapeAttribute(metadata.image)}" />`);
+  }
+  if (metadata.twitterCard) {
+    tags.push(`<meta name="twitter:card" content="${escapeAttribute(metadata.twitterCard)}" />`);
+    tags.push(`<meta name="twitter:title" content="${escapeAttribute(metadata.title)}" />`);
+    tags.push(
+      `<meta name="twitter:description" content="${escapeAttribute(metadata.description)}" />`,
+    );
+    if (metadata.image) {
+      tags.push(`<meta name="twitter:image" content="${escapeAttribute(metadata.image)}" />`);
+    }
   }
 
   return tags.join("\n        ");

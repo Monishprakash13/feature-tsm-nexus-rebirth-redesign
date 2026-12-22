@@ -79,13 +79,16 @@ export default function Contact() {
               </Rise>
               <Rise delay={90}>
                 <h1 className="mt-6 font-display font-semibold text-[2.3rem] leading-[1.04] sm:text-[3.1rem] text-white">
-                  Talk to us before <span className="brand-text">you apply.</span>
+                  Talk to TSM Nexus <span className="brand-text">before you apply</span>
                 </h1>
               </Rise>
               <Rise delay={160}>
                 <p className="mt-6 max-w-[46ch] text-[1.0625rem] leading-relaxed text-white/60">
                   Questions about the methodology, the cohort, or whether your business is a fit?
                   Send a note. Everything submitted here is routed straight to our inbox.
+                </p>
+                <p className="mt-4 font-mono text-[10.5px] tracking-[0.18em] uppercase text-white/50">
+                  Based in Bengaluru, India &middot; {CONTACT_EMAIL}
                 </p>
               </Rise>
               <Rise delay={360}>

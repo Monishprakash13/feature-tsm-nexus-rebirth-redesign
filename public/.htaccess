@@ -3,14 +3,18 @@ RewriteEngine On
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Canonicalize tsmnexus.in, www.tsmnexus.in, non-www tsmnexus.com, and HTTP
+# to https://www.tsmnexus.com in a single 301 hop (preserving path & query).
 RewriteCond %{HTTPS} !=on [OR]
-RewriteCond %{HTTP_HOST} ^www\.tsmnexus\.in$ [NC]
-RewriteRule ^ https://tsmnexus.in%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP_HOST} !^www\.tsmnexus\.com$ [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?tsmnexus\.(?:in|com)$ [NC]
+RewriteRule ^ https://www.tsmnexus.com%{REQUEST_URI} [R=301,L,NE]
 
+# Remove trailing slashes on prerendered directory routes (single hop).
 RewriteCond %{REQUEST_FILENAME} -d
-RewriteCond %{THE_REQUEST} \s/+(.+?)/+\s [NC]
+RewriteCond %{THE_REQUEST} \s/+(.+?)/+(?:\?|\s) [NC]
 RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^(.+?)/+$ https://tsmnexus.in/$1 [R=301,L,NE]
+RewriteRule ^(.+?)/+$ https://www.tsmnexus.com/$1 [R=301,L,NE]
 
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
@@ -18,8 +22,8 @@ RewriteCond %{REQUEST_FILENAME}/index.html -f
 RewriteRule ^(.+?)/?$ $1/index.html [L]
 
 <IfModule mod_setenvif.c>
-  SetEnvIf Request_URI "^/admin(?:/|$)" noindex_admin
+  SetEnvIf Request_URI "^/(?:admin|portal|dashboard)(?:/|$)" noindex_private
 </IfModule>
 <IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow" env=noindex_admin
+  Header set X-Robots-Tag "noindex, nofollow" env=noindex_private
 </IfModule>

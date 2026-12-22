@@ -11,7 +11,7 @@ describe("public robots.txt", () => {
   test("contains valid crawler directives rather than an application document", () => {
     expect(contents).toMatch(/^User-agent: \*$/m);
     expect(contents).toMatch(/^Allow: \/$/m);
-    expect(contents).toMatch(/^Sitemap: https:\/\/tsmnexus\.in\/sitemap\.xml$/m);
+    expect(contents).toMatch(/^Sitemap: https:\/\/www\.tsmnexus\.com\/sitemap\.xml$/m);
     expect(contents).not.toMatch(/<html|<!doctype/i);
   });
 

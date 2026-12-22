@@ -10,7 +10,7 @@ const STAGES = [
 ];
 
 const HEADLINES = [
-  { line1: "Your website", line2Prefix: "is ", accent: "leaking." },
+  { line1: "Your website is leaking revenue.", line2Prefix: "", accent: "We find out where." },
   { line1: "We find", line2Prefix: "the ", accent: "leaks." },
   { line1: "We fix what", line2Prefix: "", accent: "matters." },
   { line1: "Built to", line2Prefix: "", accent: "perform." },
@@ -417,7 +417,7 @@ export default function RebirthHero() {
               return (
                 <Tag
                   key={item.line1}
-                  className={`rb-hl${isOn ? " is-on" : ""}`}
+                  className={`rb-hl${idx === 0 ? " rb-hl-primary" : ""}${isOn ? " is-on" : ""}`}
                   aria-hidden={idx === 0 ? undefined : !isOn}
                 >
                   <span>{item.line1}</span>
@@ -429,6 +429,12 @@ export default function RebirthHero() {
               );
             })}
           </div>
+
+          <p className="rb-hero-brand-line">
+            A forensic diagnostic for founders and CEOs. We evaluate your website as a
+            commercial system across 13 layers and {TOTAL_PARAMS} parameters, then tell you
+            the five things to fix first.
+          </p>
 
           <div className="rb-hero-foot">
             <div className="rb-hero-foot-left">
@@ -442,11 +448,6 @@ export default function RebirthHero() {
             </div>
 
             <div className="rb-hero-act">
-              <p>
-                A forensic diagnostic for founders and CEOs. We evaluate your website as a
-                commercial system across 13 layers and {TOTAL_PARAMS} parameters, then tell you
-                the five things to fix first.
-              </p>
               <div className="rb-hero-actions">
                 <Link to="/apply" className="rb-btn" data-testid="hero-apply-cta">
                   Claim a founding slot <span className="rb-ar" aria-hidden="true">→</span>
