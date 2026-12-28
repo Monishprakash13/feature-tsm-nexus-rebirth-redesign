@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { getPageMetadata } from "@/lib/seo";
+import { getPageMetadata, serializeStructuredData } from "@/lib/seo";
 
 function updateMeta(attribute, key, content) {
   const selector = `meta[${attribute}="${key}"]`;
@@ -20,6 +20,24 @@ function updateMeta(attribute, key, content) {
   element.setAttribute("content", content);
 }
 
+function updateStructuredData(data) {
+  let element = document.head.querySelector("script[data-route-structured-data]");
+
+  if (!data) {
+    element?.remove();
+    return;
+  }
+
+  if (!element) {
+    element = document.createElement("script");
+    element.type = "application/ld+json";
+    element.dataset.routeStructuredData = "";
+    document.head.appendChild(element);
+  }
+
+  element.textContent = serializeStructuredData(data);
+}
+
 export default function RouteMetadata() {
   const { pathname } = useLocation();
 
@@ -34,6 +52,7 @@ export default function RouteMetadata() {
     updateMeta("property", "og:url", metadata.url);
     updateMeta("property", "og:image", metadata.image);
     updateMeta("property", "og:type", metadata.type);
+    updateStructuredData(metadata.structuredData);
 
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (metadata.canonical) {

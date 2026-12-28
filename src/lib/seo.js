@@ -1,5 +1,32 @@
-const SITE_URL = "https://tsmnexus.in";
+const SITE_URL = "https://www.tsmnexus.com";
 const SOCIAL_IMAGE = `${SITE_URL}/images/hero-nexus.png`;
+
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "TSM Nexus",
+  legalName: "TSM Nexus Private Limited",
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/images/tsm-mark.png`,
+  description:
+    "TSM Nexus is a website revenue diagnostic firm for founders that audits websites across 13 layers and 144 parameters to find where they lose leads and revenue.",
+  email: "admin@tsmnexus.com",
+  founder: {
+    "@type": "Person",
+    name: "Shreyas Murthy",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bengaluru",
+    addressRegion: "Karnataka",
+    addressCountry: "IN",
+  },
+  areaServed: ["IN", "US", "GB", "AU"],
+  sameAs: [
+    "https://www.linkedin.com/company/tsmnexus/",
+    "https://www.instagram.com/tsmnexus/",
+  ],
+};
 
 export const PUBLIC_ROUTES = [
   "/",
@@ -12,36 +39,41 @@ export const PUBLIC_ROUTES = [
 
 const pageMetadata = {
   "/": {
-    title: "TSM Nexus — The Website Revenue Leak Field Guide",
+    title: "Website Revenue Leak Audit for Founders | TSM Nexus",
     description:
-      "The Website Revenue Leak Field Guide — a TSM Nexus diagnostic for founders. 13 Layers. 144 Parameters. 1 Business Objective.",
+      "TSM Nexus audits your website across 13 layers and 144 parameters to find where it loses leads and revenue. Results in 72 hours. Based in Bengaluru.",
+    structuredData: ORGANIZATION_SCHEMA,
   },
   "/method": {
-    title: "The Method | TSM Nexus",
+    title: "The 13-Layer Website Audit Method | TSM Nexus",
     description:
-      "A practical website revenue diagnostic built around 13 layers, 144 parameters and one business objective.",
+      "How TSM Nexus scores a website across 13 layers and 144 parameters, from business context to revenue, and turns the findings into five ranked priorities.",
   },
   "/cohort": {
-    title: "Founding Cohort | TSM Nexus",
+    title: "Founding Cohort: Audit + 30-Day Fix Sprint | TSM Nexus",
     description:
-      "Five businesses. One full cycle. A documented, end-to-end TSM Nexus website revenue leak diagnostic.",
+      "Five businesses get the full TSM Nexus cycle: 144-parameter audit, signed plan, 30-day fix sprint and before/after readout. $2,997 with a 50% deposit.",
   },
   "/contact": {
-    title: "Contact TSM Nexus",
+    title: "Contact TSM Nexus | Website Revenue Audit, Bengaluru",
     description:
-      "Questions about the methodology, the founding cohort, or whether your business is a fit? Talk to TSM Nexus.",
+      "Talk to TSM Nexus about a website revenue leak audit or the founding cohort. Email admin@tsmnexus.com or book a fit call. Based in Bengaluru, India.",
   },
   "/guide": {
-    title: "The Website Revenue Leak Field Guide | TSM Nexus",
+    title: "Website Revenue Leak Field Guide: 5 Leak Types | TSM Nexus",
     description:
-      "The Website Revenue Leak Field Guide — a TSM Nexus diagnostic for founders. 13 Layers. 144 Parameters. 1 Business Objective.",
+      "What a website revenue leak is, the five leak types (conversion, trust, clarity, performance, business) and how the 13-layer system finds them.",
   },
   "/apply": {
-    title: "Apply for a Website Audit | TSM Nexus",
+    title: "Apply for a Website Revenue Leak Audit | TSM Nexus",
     description:
-      "Apply for a TSM Nexus website audit. Tell us about your business, website and objectives.",
+      "Apply for a TSM Nexus website revenue leak audit or a founding cohort slot. Share your business, website and goals so we can check fit.",
   },
 };
+
+export function serializeStructuredData(data) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
 
 const adminMetadata = {
   title: "Admin login | TSM Nexus",

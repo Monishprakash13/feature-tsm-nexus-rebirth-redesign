@@ -18,7 +18,7 @@ export default function Method() {
               </Rise>
               <Rise delay={90}>
                 <h1 className="mt-6 max-w-[24ch] font-display font-semibold text-[2.4rem] leading-[1.03] sm:text-[3.4rem] lg:text-[4rem] text-white">
-                  13 layers. <span className="brand-text"><br/>{TOTAL_PARAMS} parameters.</span> One business objective.
+                  The 13-layer website audit: <span className="brand-text"><br />{TOTAL_PARAMS} parameters, one business objective.</span>
                 </h1>
               </Rise>
               <Rise delay={170}>

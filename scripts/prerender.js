@@ -44,7 +44,11 @@ const { renderToString } = require("react-dom/server");
 const { StaticRouter } = require("react-router-dom");
 const { QueryClient, QueryClientProvider } = require("@tanstack/react-query");
 const { AppRoutes } = require(path.join(sourceDirectory, "App.js"));
-const { PUBLIC_ROUTES, getPageMetadata } = require(path.join(
+const {
+  PUBLIC_ROUTES,
+  getPageMetadata,
+  serializeStructuredData,
+} = require(path.join(
   sourceDirectory,
   "lib",
   "seo.js",
@@ -85,6 +89,11 @@ function createHeadMetadata(metadata) {
   }
   if (metadata.image) {
     tags.push(`<meta property="og:image" content="${escapeAttribute(metadata.image)}" />`);
+  }
+  if (metadata.structuredData) {
+    tags.push(
+      `<script type="application/ld+json">${serializeStructuredData(metadata.structuredData)}</script>`,
+    );
   }
 
   return tags.join("\n        ");

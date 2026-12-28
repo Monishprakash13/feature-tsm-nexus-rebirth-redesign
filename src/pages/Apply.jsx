@@ -381,7 +381,7 @@ export default function Apply() {
           <div>
             <div className="label mb-3">Page 18 &middot; The Application</div>
             <h1 className="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.9rem] leading-[1.06] text-ink">
-              Tell us about your business.
+              Apply for your website revenue leak audit.
             </h1>
           </div>
           <div aria-hidden="true" className="apply-folio font-mono text-2xl sm:text-4xl tracking-[0.1em] text-ink/25 pt-1">

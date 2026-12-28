@@ -453,8 +453,8 @@ export default function Cohort() {
             </Rise>
             <Rise delay={90}>
               <h1 className="mt-6 max-w-[20ch] font-display font-semibold text-[2.4rem] leading-[1.04] sm:text-[3.2rem] lg:text-[3.7rem] text-white">
-                Five businesses. One full cycle.{" "}
-                <span className="brand-text">Documented end to end.</span>
+                Founding Cohort 01: audit, 30-day fix sprint and{" "}
+                <span className="brand-text">measured results</span>
               </h1>
             </Rise>
             <Rise delay={170}>

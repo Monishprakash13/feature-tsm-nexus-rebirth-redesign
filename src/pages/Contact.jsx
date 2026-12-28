@@ -81,13 +81,26 @@ export default function Contact() {
               </Rise>
               <Rise delay={90}>
                 <h1 className="mt-6 font-display font-semibold text-[2.3rem] leading-[1.04] sm:text-[3.1rem] text-white">
-                  Talk to us before <span className="brand-text">you apply.</span>
+                  Talk to TSM Nexus <span className="brand-text">before you apply.</span>
                 </h1>
               </Rise>
               <Rise delay={160}>
                 <p className="mt-6 max-w-[46ch] text-[1.0625rem] leading-relaxed text-white/60">
                   Questions about the methodology, the cohort, or whether your business is a fit?
                   Send a note. Everything submitted here is routed straight to our inbox.
+                </p>
+              </Rise>
+              <Rise delay={220}>
+                <p className="mt-5 font-mono text-[10.5px] tracking-[0.14em] uppercase text-white/45">
+                  Based in Bengaluru, India ·{" "}
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=TSM+Nexus%2C+Bengaluru%2C+India"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[rgb(var(--brand-sky))] transition-colors hover:text-white"
+                  >
+                    Find TSM Nexus on Google Maps
+                  </a>
                 </p>
               </Rise>
               <Rise delay={360}>
